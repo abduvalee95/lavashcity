@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Лаваш Сити — меню</title>
+<style>
+:root{--bg:#000;--panel:#161616;--yellow:#ffc400;--red:#d62a1e;--text:#fff;--muted:#b5b5b5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header{position:relative;text-align:center;padding:26px 16px 16px;border-top:8px solid var(--yellow)}
+.lang{position:absolute;top:14px;right:14px;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#1d1d1d;border:1px solid #2a2a2a}
+.lang button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.78rem;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--yellow);color:#000}
+.lang button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.logo{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;background:var(--red);border:5px solid var(--yellow);display:grid;place-items:center;font-size:44px}
+.brand{margin:0;font-size:2.3rem;font-weight:900;font-style:italic;line-height:1.05;color:var(--yellow)}
+.brand span{color:var(--text)}
+.tag{display:inline-block;margin-top:8px;padding:3px 16px;background:var(--yellow);color:#000;font-weight:900;font-style:italic;border-radius:999px}
+.status{margin:12px 0 0;font-weight:700;color:var(--muted)}
+.status i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:#3ddc84}
+.status.closed i{background:var(--red)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:var(--bg);border-bottom:1px solid #2a2a2a;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:8px 14px;border-radius:999px;background:#1d1d1d;color:var(--text);font-weight:700;text-decoration:none;white-space:nowrap}
+nav a.on{background:var(--yellow);color:#000}
+nav a:focus-visible,.call:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:16px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.cat{background:var(--panel);border-radius:14px;padding:14px 16px 8px;scroll-margin-top:64px}
+.cat h2{display:inline-flex;align-items:center;gap:10px;margin:0 0 8px -16px;padding:7px 26px 7px 16px;background:var(--yellow);color:#000;font-size:1.05rem;font-weight:900;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.row{display:flex;align-items:baseline;gap:8px;padding:9px 0}
+.dots{flex:1;min-width:12px;border-bottom:2px dotted #4a4a4a;transform:translateY(-4px)}
+.p{color:var(--yellow);font-weight:800;white-space:nowrap}
+.sub{margin:10px 0 0;color:var(--yellow);font-weight:800;font-style:italic}
+.info{grid-column:1/-1;text-align:center;background:var(--panel);border-radius:14px;padding:18px 16px}
+.info h2{margin:0 0 4px;color:var(--yellow);font-size:1.2rem;font-weight:900}
+.info p{margin:4px 0;color:var(--muted)}
+.info strong{display:block;font-size:1.6rem;color:var(--text)}
+.call{position:fixed;left:0;right:0;bottom:0;display:block;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));background:var(--yellow);color:#000;text-align:center;font-size:1.05rem;font-weight:900;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang" role="group" aria-label="Тил / Язык">
+    <button type="button" data-lang="ky" aria-pressed="true">КЫР</button>
+    <button type="button" data-lang="ru" aria-pressed="false">РУС</button>
+  </div>
+  <div class="logo" aria-hidden="true">🌯</div>
+  <h1 class="brand">Лаваш <span>Сити</span></h1>
+  <div class="tag" id="tag">ТЕЗ ТАТЫМ</div>
+  <p class="status" id="status"></p>
+</header>
+<nav id="nav" aria-label="Категории"></nav>
+<main id="menu"></main>
+<a class="call" id="call" href="tel:+996778855555">📞 Жеткирип берүү: +996 778 85-55-55</a>
+
+<script>
+/* Цены и позиции меняются здесь. Формат: [{ky:"Кыргызча", ru:"Русский"}, цена]. При цене null выводится подзаголовок. */
+const I18N = {
+  ky: {
+    pageTitle: "Лаваш Сити — меню",
+    tag: "ТЕЗ ТАТЫМ",
+    navLabel: "Категориялар",
+    call: "📞 Жеткирип берүү: +996 778 85-55-55",
+    open: "Азыр ачык · 01:00гө чейин",
+    closed: "Азыр жабык · 09:00дө ачылат",
+    hoursTitle: "Иш убактысы",
+    hoursDays: "Күн сайын",
+    deliveryNote: "Бизде жеткирип берүү кызматы бар",
+    currency: "с"
+  },
+  ru: {
+    pageTitle: "Лаваш Сити — меню",
+    tag: "ФАСТФУД",
+    navLabel: "Категории",
+    call: "📞 Доставка: +996 778 85-55-55",
+    open: "Сейчас открыто · до 01:00",
+    closed: "Сейчас закрыто · откроется в 09:00",
+    hoursTitle: "Время работы",
+    hoursDays: "Ежедневно",
+    deliveryNote: "У нас есть служба доставки",
+    currency: "с"
+  }
+};
+
+const MENU = [
+  {id:"shaurma", title:{ky:"Шаурма", ru:"Шаурма"}, icon:"🌯", items:[
+    [{ky:"Классикалык", ru:"Классический"},250],
+    [{ky:"Сырдуу", ru:"Сырный"},270],
+    [{ky:"Ассорти", ru:"Ассорти"},270],
+    [{ky:"Бышырылган", ru:"Запечённый"},270],
+    [{ky:"Чоң", ru:"Большой"},320],
+    [{ky:"Фирмалык", ru:"Фирменный"},200]]},
+  {id:"hotdog", title:{ky:"Хот-дог", ru:"Хот-дог"}, icon:"🌭", items:[
+    [{ky:"Хот-дог", ru:"Хот-дог"},120],
+    [{ky:"Кош", ru:"Двойной"},160],
+    [{ky:"Бокс мастер", ru:"Бокс мастер"},240]]},
+  {id:"burger", title:{ky:"Гамбургер", ru:"Гамбургер"}, icon:"🍔", items:[
+    [{ky:"Классикалык", ru:"Классический"},230],
+    [{ky:"Чизбургер", ru:"Чизбургер"},250],
+    [{ky:"Дабл чиз", ru:"Дабл чиз"},300],
+    [{ky:"Чикен бургер", ru:"Чикен бургер"},180]]},
+  {id:"wings", title:{ky:"Канатчалар", ru:"Крылышки"}, icon:"🍗", items:[
+    [{ky:"3 даана", ru:"3 шт"},120],
+    [{ky:"6 даана", ru:"6 шт"},240],
+    [{ky:"9 даана", ru:"9 шт"},360],
+    [{ky:"12 даана", ru:"12 шт"},480]]},
+  {id:"nuggets", title:{ky:"Наггетсы", ru:"Наггетсы"}, icon:"🧆", items:[
+    [{ky:"6 даана", ru:"6 шт"},180],
+    [{ky:"9 даана", ru:"9 шт"},270],
+    [{ky:"12 даана", ru:"12 шт"},360]]},
+  {id:"strips", title:{ky:"Стрипсы", ru:"Стрипсы"}, icon:"🍤", items:[
+    [{ky:"3 даана", ru:"3 шт"},120],
+    [{ky:"6 даана", ru:"6 шт"},240],
+    [{ky:"9 даана", ru:"9 шт"},360]]},
+  {id:"fries", title:{ky:"Картофель фри", ru:"Картофель фри"}, icon:"🍟", items:[
+    [{ky:"Орточо", ru:"Средний"},140],
+    [{ky:"Чоң", ru:"Большой"},200],
+    [{ky:"Айылча", ru:"По-деревенски"},null],
+    [{ky:"Орточо", ru:"Средний"},160],
+    [{ky:"Чоң", ru:"Большой"},220]]},
+  {id:"sauces", title:{ky:"Соустар", ru:"Соусы"}, icon:"🥫", items:[
+    [{ky:"Сырдуу", ru:"Сырный"},30],
+    [{ky:"Сарымсактуу", ru:"Чесночный"},30],
+    [{ky:"Помидордуу", ru:"Томатный"},30],
+    [{ky:"Барбекю", ru:"Барбекью"},30]]},
+  {id:"desserts", title:{ky:"Десерттер", ru:"Десерты"}, icon:"🍫", items:[
+    [{ky:"Шоко ролл", ru:"Шоко ролл"},140]]}
+];
+
+const menuEl = document.getElementById("menu");
+const navEl = document.getElementById("nav");
+const tagEl = document.getElementById("tag");
+const callEl = document.getElementById("call");
+const langBtns = [...document.querySelectorAll(".lang button")];
+
+let lang = "ky";
+try {
+  const saved = localStorage.getItem("lc_lang");
+  if (saved === "ky" || saved === "ru") lang = saved;
+} catch {}
+
+let io = null;
+
+function setStatus(){
+  const t = I18N[lang];
+  const h = +new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Asia/Bishkek"}).format(new Date());
+  const open = h >= 9 || h < 1;
+  const el = document.getElementById("status");
+  el.className = "status" + (open ? "" : " closed");
+  el.innerHTML = "<i></i>" + (open ? t.open : t.closed);
+}
+
+function render(){
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.title = t.pageTitle;
+  tagEl.textContent = t.tag;
+  navEl.setAttribute("aria-label", t.navLabel);
+  callEl.textContent = t.call;
+
+  langBtns.forEach(b => {
+    const active = b.dataset.lang === lang;
+    b.classList.toggle("on", active);
+    b.setAttribute("aria-pressed", String(active));
+  });
+
+  menuEl.innerHTML = MENU.map(c =>
+    `<section class="cat" id="${c.id}"><h2><span aria-hidden="true">${c.icon}</span>${c.title[lang]}</h2>` +
+    c.items.map(([n,p]) => p === null
+      ? `<p class="sub">${n[lang]}</p>`
+      : `<div class="row"><span>${n[lang]}</span><span class="dots"></span><span class="p">${p}\u00A0${t.currency}</span></div>`
+    ).join("") + `</section>`
+  ).join("") +
+  `<section class="info"><h2>${t.hoursTitle}</h2><strong>09:00 – 01:00</strong><p>${t.hoursDays}</p><p>${t.deliveryNote}</p></section>`;
+
+  navEl.innerHTML = MENU.map(c => `<a href="#${c.id}">${c.title[lang]}</a>`).join("");
+
+  setStatus();
+
+  if (io) io.disconnect();
+  const links = [...navEl.querySelectorAll("a")];
+  io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if(!e.isIntersecting) return;
+      links.forEach(l => l.classList.toggle("on", l.hash === "#" + e.target.id));
+      const a = navEl.querySelector(".on");
+      if(a) navEl.scrollTo({left: a.offsetLeft - navEl.clientWidth/2 + a.offsetWidth/2});
+    });
+  }, {rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll(".cat").forEach(s => io.observe(s));
+}
+
+langBtns.forEach(b => b.addEventListener("click", () => {
+  const next = b.dataset.lang;
+  if (next === lang) return;
+  lang = next;
+  try { localStorage.setItem("lc_lang", lang); } catch {}
+  render();
+}));
+
+render();
+setInterval(setStatus, 60000);
+</script>
+</body>
+</html>
