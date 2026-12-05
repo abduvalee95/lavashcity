@@ -77,7 +77,7 @@ const I18N = {
     navLabel: "Категориялар",
     call: "📞 Жеткирип берүү: +996 778 85-55-55",
     open: "Азыр ачык · 01:00гө чейин",
-    closed: "Азыр жабык · 09:00дө ачылат",
+    closed: "Азыр жабык · 11:00дө ачылат",
     hoursTitle: "ИШ УБАКТЫСЫ",
     days: ["Дш","Шш","Шб","Бш","Жм","Иш","Жш"],
     noDaysOff: "ДЕМ АЛЫШСЫЗ!",
@@ -90,7 +90,7 @@ const I18N = {
     navLabel: "Категории",
     call: "📞 Доставка: +996 778 85-55-55",
     open: "Сейчас открыто · до 01:00",
-    closed: "Сейчас закрыто · откроется в 09:00",
+    closed: "Сейчас закрыто · откроется в 11:00",
     hoursTitle: "ВРЕМЯ РАБОТЫ",
     days: ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
     noDaysOff: "БЕЗ ВЫХОДНЫХ!",
@@ -162,7 +162,7 @@ let io = null;
 function setStatus(){
   const t = I18N[lang];
   const h = +new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Asia/Bishkek"}).format(new Date());
-  const open = h >= 9 || h < 1;
+  const open = h >= 11 || h < 1;
   const el = document.getElementById("status");
   el.className = "status" + (open ? "" : " closed");
   el.innerHTML = "<i></i>" + (open ? t.open : t.closed);
@@ -203,7 +203,7 @@ function render(){
     `<div class="sched">` +
       `<ul class="days">${t.days.map((d,i) => `<li${i === todayIdx ? ' class="today"' : ""}>${d}</li>`).join("")}</ul>` +
       BRACE_SVG +
-      `<div class="hours"><span>09:00</span><span>-</span><span>01:00</span></div>` +
+      `<div class="hours"><span>11:00</span><span>-</span><span>01:00</span></div>` +
     `</div>` +
     `<div><span class="nodaysoff">${t.noDaysOff}</span></div>` +
     `<p class="deliv"><span>${t.deliveryNote}</span>${TRUCK_SVG}</p>` +
