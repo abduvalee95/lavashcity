@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="logo.png">
 <title>Лаваш Сити — меню</title>
 <style>
 :root{--bg:#000;--panel:#161616;--yellow:#ffc400;--red:#d62a1e;--text:#fff;--muted:#b5b5b5}
@@ -16,7 +17,7 @@ header{position:relative;text-align:center;padding:26px 16px 16px;border-top:8px
 .lang button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.78rem;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer}
 .lang button.on{background:var(--yellow);color:#000}
 .lang button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.logo{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;background:var(--red);border:5px solid var(--yellow);display:grid;place-items:center;font-size:44px}
+.logo{display:block;width:136px;height:136px;margin:0 auto 10px;border-radius:50%;object-fit:cover}
 .brand{margin:0;font-size:2.3rem;font-weight:900;font-style:italic;line-height:1.05;color:var(--yellow)}
 .brand span{color:var(--text)}
 .tag{display:inline-block;margin-top:8px;padding:3px 16px;background:var(--yellow);color:#000;font-weight:900;font-style:italic;border-radius:999px}
@@ -35,10 +36,20 @@ main{max-width:980px;margin:0 auto;padding:16px 14px;display:grid;grid-template-
 .dots{flex:1;min-width:12px;border-bottom:2px dotted #4a4a4a;transform:translateY(-4px)}
 .p{color:var(--yellow);font-weight:800;white-space:nowrap}
 .sub{margin:10px 0 0;color:var(--yellow);font-weight:800;font-style:italic}
-.info{grid-column:1/-1;text-align:center;background:var(--panel);border-radius:14px;padding:18px 16px}
-.info h2{margin:0 0 4px;color:var(--yellow);font-size:1.2rem;font-weight:900}
-.info p{margin:4px 0;color:var(--muted)}
-.info strong{display:block;font-size:1.6rem;color:var(--text)}
+.info{grid-column:1/-1;text-align:center;background:var(--panel);border-radius:14px;padding:20px 16px}
+.info h2{margin:0;color:var(--yellow);font-size:1.15rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+.info-sep{position:relative;max-width:240px;height:2px;margin:8px auto 16px;background:linear-gradient(90deg,transparent,var(--yellow),transparent)}
+.info-sep::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}
+.sched{display:inline-grid;grid-template-columns:auto 24px auto;align-items:center;gap:14px;margin:0 auto 14px}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:3px;text-align:left;font-weight:800;font-size:.98rem;color:var(--text)}
+.days li.today{color:var(--yellow)}
+.brace{width:24px;height:164px;display:block}
+.hours{display:grid;gap:2px;font-size:1.75rem;font-weight:900;line-height:1.15;color:var(--yellow)}
+.nodaysoff{display:inline-block;padding:5px 20px;background:var(--yellow);color:#000;font-weight:900;font-size:.95rem;letter-spacing:.03em;border-radius:4px}
+.deliv{margin:14px 0 8px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:.95rem;text-transform:uppercase;color:var(--text)}
+.deliv svg{width:38px;height:26px;flex:none}
+.info-phone{display:inline-flex;align-items:center;gap:7px;color:var(--yellow);font-weight:900;font-size:1.05rem;text-decoration:none}
+.info-phone:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .call{position:fixed;left:0;right:0;bottom:0;display:block;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));background:var(--yellow);color:#000;text-align:center;font-size:1.05rem;font-weight:900;text-decoration:none}
 </style>
 </head>
@@ -48,7 +59,7 @@ main{max-width:980px;margin:0 auto;padding:16px 14px;display:grid;grid-template-
     <button type="button" data-lang="ky" aria-pressed="true">КЫР</button>
     <button type="button" data-lang="ru" aria-pressed="false">РУС</button>
   </div>
-  <div class="logo" aria-hidden="true">🌯</div>
+  <img class="logo" src="logo.png" width="136" height="136" alt="Лаваш Сити">
   <h1 class="brand">Лаваш <span>Сити</span></h1>
   <div class="tag" id="tag">ТЕЗ ТАТЫМ</div>
   <p class="status" id="status"></p>
@@ -67,9 +78,10 @@ const I18N = {
     call: "📞 Жеткирип берүү: +996 778 85-55-55",
     open: "Азыр ачык · 01:00гө чейин",
     closed: "Азыр жабык · 09:00дө ачылат",
-    hoursTitle: "Иш убактысы",
-    hoursDays: "Күн сайын",
-    deliveryNote: "Бизде жеткирип берүү кызматы бар",
+    hoursTitle: "ИШ УБАКТЫСЫ",
+    days: ["Дш","Шш","Шб","Бш","Жм","Иш","Жш"],
+    noDaysOff: "ДЕМ АЛЫШСЫЗ!",
+    deliveryNote: "БИЗДЕ ЖЕТКИРИП БЕРҮҮ БАР!",
     currency: "с"
   },
   ru: {
@@ -79,9 +91,10 @@ const I18N = {
     call: "📞 Доставка: +996 778 85-55-55",
     open: "Сейчас открыто · до 01:00",
     closed: "Сейчас закрыто · откроется в 09:00",
-    hoursTitle: "Время работы",
-    hoursDays: "Ежедневно",
-    deliveryNote: "У нас есть служба доставки",
+    hoursTitle: "ВРЕМЯ РАБОТЫ",
+    days: ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
+    noDaysOff: "БЕЗ ВЫХОДНЫХ!",
+    deliveryNote: "У НАС ЕСТЬ ДОСТАВКА!",
     currency: "с"
   }
 };
@@ -154,8 +167,17 @@ function setStatus(){
   el.innerHTML = "<i></i>" + (open ? t.open : t.closed);
 }
 
+function getBishkekDayIndex(){
+  const w = new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:"Asia/Bishkek"}).format(new Date());
+  return ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(w);
+}
+
+const BRACE_SVG = `<svg class="brace" viewBox="0 0 24 164" fill="none" aria-hidden="true"><path d="M2 4C11 4 12 13 12 24V66C12 75 16 80 22 82C16 84 12 89 12 98V140C12 151 11 160 2 160" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const TRUCK_SVG = `<svg viewBox="0 0 48 32" fill="none" aria-hidden="true"><path d="M3 10h8M1 16h10M4 22h7" stroke="#ffc400" stroke-width="2.5" stroke-linecap="round"/><rect x="13" y="6" width="19" height="16" rx="2" stroke="#ffc400" stroke-width="2.5"/><path d="M32 10h7l5 6v6H32V10Z" stroke="#ffc400" stroke-width="2.5" stroke-linejoin="round"/><circle cx="19" cy="24" r="3.5" fill="#161616" stroke="#ffc400" stroke-width="2.5"/><circle cx="38" cy="24" r="3.5" fill="#161616" stroke="#ffc400" stroke-width="2.5"/></svg>`;
+
 function render(){
   const t = I18N[lang];
+  const todayIdx = getBishkekDayIndex();
   document.documentElement.lang = lang;
   document.title = t.pageTitle;
   tagEl.textContent = t.tag;
@@ -175,7 +197,17 @@ function render(){
       : `<div class="row"><span>${n[lang]}</span><span class="dots"></span><span class="p">${p}\u00A0${t.currency}</span></div>`
     ).join("") + `</section>`
   ).join("") +
-  `<section class="info"><h2>${t.hoursTitle}</h2><strong>09:00 – 01:00</strong><p>${t.hoursDays}</p><p>${t.deliveryNote}</p></section>`;
+  `<section class="info">` +
+    `<h2>${t.hoursTitle}</h2><div class="info-sep"></div>` +
+    `<div class="sched">` +
+      `<ul class="days">${t.days.map((d,i) => `<li${i === todayIdx ? ' class="today"' : ""}>${d}</li>`).join("")}</ul>` +
+      BRACE_SVG +
+      `<div class="hours"><span>09:00</span><span>-</span><span>01:00</span></div>` +
+    `</div>` +
+    `<div><span class="nodaysoff">${t.noDaysOff}</span></div>` +
+    `<p class="deliv"><span>${t.deliveryNote}</span>${TRUCK_SVG}</p>` +
+    `<a class="info-phone" href="tel:+996778855555">📞 +996 778 85-55-55</a>` +
+  `</section>`;
 
   navEl.innerHTML = MENU.map(c => `<a href="#${c.id}">${c.title[lang]}</a>`).join("");
 
