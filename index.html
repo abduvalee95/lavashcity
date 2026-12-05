@@ -64,7 +64,7 @@ main{max-width:980px;margin:0 auto;padding:14px 12px;display:grid;grid-template-
 .top-btn{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:6;width:42px;height:42px;border:1px solid rgba(255,196,0,.4);border-radius:50%;background:rgba(22,22,22,.92);color:var(--yellow);font-size:1.2rem;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 #080808,0 8px 18px rgba(0,0,0,.7);opacity:0;pointer-events:none;transform:translateY(8px);touch-action:manipulation;transition:opacity .2s ease,transform .2s ease}
 .top-btn.show{opacity:1;pointer-events:auto;transform:translateY(0)}
 .top-btn:active{transform:translateY(2px)}
-@media (max-width:600px){header{padding:16px 12px 12px}.logo-wrap{width:96px;height:96px;margin-bottom:8px}.brand{font-size:1.85rem}.tag{font-size:.85rem;padding:3px 14px;margin-top:6px}.status{font-size:.88rem;margin-top:8px}.cat{padding:12px 14px 8px}.cat h2{margin-left:-14px;padding:6px 22px 6px 14px;font-size:.98rem}.row{padding:10px 0;font-size:.98rem}}
+@media (max-width:600px){header{padding:16px 12px 12px}.logo-wrap{width:96px;height:96px;margin-bottom:8px}.brand{font-size:1.85rem}.tag{font-size:.85rem;padding:3px 14px;margin-top:6px}.status{font-size:.88rem;margin-top:8px}.cat{padding:12px 14px 8px}.cat h2{margin-left:-14px;padding:6px 22px 6px 14px;font-size:.98rem}.row{padding:10px 0;font-size:.98rem}.call{font-size:.94rem;padding:11px 12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo{animation:none}.cat,.info,.lang button,nav a,.call,.top-btn{transition:none}.cat.reveal,.info.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -93,7 +93,7 @@ const I18N = {
     pageTitle: "Лаваш Сити — меню",
     tag: "ТЕЗ ТАТЫМ",
     navLabel: "Категориялар",
-    call: "WhatsApp: +996 778 85-55-55",
+    call: "Жеткирип берүү · +996 778 85-55-55",
     waText: "Саламатсызбы! Лаваш Ситиден жеткирип берүүгө буйрутма бергим келет.",
     topLabel: "Жогору",
     open: "Азыр ачык · 01:00гө чейин",
@@ -108,7 +108,7 @@ const I18N = {
     pageTitle: "Лаваш Сити — меню",
     tag: "ФАСТФУД",
     navLabel: "Категории",
-    call: "WhatsApp: +996 778 85-55-55",
+    call: "Доставка · +996 778 85-55-55",
     waText: "Здравствуйте! Хочу заказать доставку из Лаваш Сити.",
     topLabel: "Наверх",
     open: "Сейчас открыто · до 01:00",
